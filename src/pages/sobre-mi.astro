@@ -1,14 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
+import Location from '../components/Location.astro';
 import { site } from '../data/site';
+import { url } from '../lib/url';
 ---
 
 <Base title="Sobre mí">
   <header class="page-head">
     <p class="eyebrow">Sobre mí</p>
     <h1>{site.name}</h1>
+    <p class="lead">{site.role}</p>
+    <Location />
   </header>
+
   <div class="prose">
-    {site.about.map((paragraph) => <p>{paragraph}</p>)}
+    {site.about.map((paragraph) => <p set:html={paragraph} />)}
   </div>
+
+  {
+    site.interests.length > 0 && (
+      <section class="interests" aria-labelledby="intereses">
+        <h2 id="intereses">Áreas de interés</h2>
+        <p>Ámbitos técnicos que me interesan y que quiero seguir explorando.</p>
+        <ul class="tags">
+          {site.interests.map((interest) => <li>{interest}</li>)}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    site.cv && (
+      <p class="actions">
+        <a class="button" href={url(site.cv)} download>
+          Descargar CV <span class="visually-hidden">(PDF)</span>
+        </a>
+      </p>
+    )
+  }
 </Base>

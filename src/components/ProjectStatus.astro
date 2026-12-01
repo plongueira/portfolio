@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { statusLabels } from '../lib/content';
+
+interface Props {
+  project: CollectionEntry<'projects'>['data'];
+}
+
+const { project } = Astro.props;
+---
+
+<p class="status">
+  <span class={`status-badge status-${project.status}`}>{statusLabels[project.status]}</span>
+  {project.featured && <span class="status-badge status-featured">Destacado</span>}
+</p>

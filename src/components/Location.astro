@@ -1,0 +1,15 @@
+---
+// Ubicación como detalle discreto. El emoji es decorativo; el lector de
+// pantalla oye "Ubicación: Galicia, España".
+import { site } from '../data/site';
+---
+
+{
+  site.location && (
+    <p class="location">
+      <span aria-hidden="true">📍</span>
+      <span class="visually-hidden">Ubicación:</span>
+      {site.location}
+    </p>
+  )
+}

@@ -1,5 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import ProjectStatus from './ProjectStatus.astro';
+import { url } from '../lib/url';
 
 interface Props {
   projects: CollectionEntry<'projects'>[];
@@ -10,23 +13,30 @@ const { projects } = Astro.props;
 
 <ul class="projects">
   {
-    projects.map(({ data }) => (
-      <li class="project">
+    projects.map(({ id, data }) => (
+      <li class:list={['project', { 'is-archived': data.status === 'archivado' }]}>
         <span class="meta">{data.year}</span>
         <div>
-          <h3>{data.title}</h3>
+          {data.cover && (
+            <a class="project-cover" href={url(`/proyectos/${id}/`)} tabindex="-1" aria-hidden="true">
+              <Image src={data.cover} alt="" widths={[480, 736]} sizes="(max-width: 46rem) 100vw, 46rem" />
+            </a>
+          )}
+          <ProjectStatus project={data} />
+          <h3>
+            <a href={url(`/proyectos/${id}/`)}>{data.title}</a>
+          </h3>
           <p>{data.description}</p>
           {data.tags.length > 0 && (
-            <ul class="tags">
+            <ul class="tags" aria-label="Tecnologías">
               {data.tags.map((tag) => <li>{tag}</li>)}
             </ul>
           )}
-          {(data.url || data.repo) && (
-            <p class="project-links">
-              {data.url && <a href={data.url}>Ver proyecto ↗</a>}
-              {data.repo && <a href={data.repo}>Código ↗</a>}
-            </p>
-          )}
+          <p class="project-links">
+            <a href={url(`/proyectos/${id}/`)}>Ver ficha →</a>
+            {data.url && <a href={data.url}>Demo ↗</a>}
+            {data.repo && <a href={data.repo}>Código ↗</a>}
+          </p>
         </div>
       </li>
     ))

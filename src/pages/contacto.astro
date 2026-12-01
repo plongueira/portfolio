@@ -1,29 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
+import Location from '../components/Location.astro';
 import { site } from '../data/site';
 ---
 
-<Base title="Contacto">
+<Base
+  title="Contacto"
+  description="Contacta con Pablo Longueira Failde por email o encuéntralo en GitHub y LinkedIn."
+>
   <header class="page-head">
     <p class="eyebrow">Contacto</p>
-    <h1>Hablemos</h1>
-    <p class="lead">La forma más directa de contactar conmigo es por email.</p>
+    <h1>¿Hablamos?</h1>
+    <p class="lead">
+      Puedes contactar conmigo por email o encontrarme en GitHub y LinkedIn para conocer mis
+      proyectos y seguir mi actividad.
+    </p>
   </header>
 
-  <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+  <a class="email" href={`mailto:${site.email}`}>
+    <span class="visually-hidden">Enviar un email a </span>{site.email}
+  </a>
 
   {
     site.links.length > 0 && (
       <ul class="contact-links">
         {site.links.map((link) => (
           <li>
-            <a href={link.url}>
+            <a href={link.url} target="_blank" rel="me noopener noreferrer">
               <span>{link.label}</span>
               <span aria-hidden="true">↗</span>
+              <span class="visually-hidden">(se abre en una pestaña nueva)</span>
             </a>
           </li>
         ))}
       </ul>
     )
   }
+
+  <div class="contact-location"><Location /></div>
 </Base>

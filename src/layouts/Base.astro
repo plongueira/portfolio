@@ -10,6 +10,8 @@ interface Props {
 
 const { title, description = site.description } = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${site.role}`;
+// URL absoluta de la página; solo existe cuando el workflow de publicación define `site`.
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
 
 const nav = [
   { href: '/', label: 'Inicio' },
@@ -31,7 +33,17 @@ const isActive = (href: string) =>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={site.name} />
+    {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href={url('/favicon.svg')} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    <meta name="twitter:card" content="summary" />
   </head>
   <body>
     <header class="site-header">
@@ -62,7 +74,16 @@ const isActive = (href: string) =>
         <p>© {new Date().getFullYear()} {site.name}</p>
         <ul>
           <li><a href={`mailto:${site.email}`}>Email</a></li>
-          {site.links.map((link) => <li><a href={link.url}>{link.label}</a></li>)}
+          {
+            site.links.map((link) => (
+              <li>
+                <a href={link.url} target="_blank" rel="me noopener noreferrer">
+                  {link.label}
+                  <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+                </a>
+              </li>
+            ))
+          }
         </ul>
       </div>
     </footer>
